@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>CDU QUIZ</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="shortcut icon" href="https://ci.cdu.de/sites/all/themes/ubg/cdu/grundsatzprogramm_2023/favicon.ico" type="image/vnd.microsoft.icon">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <style>
+        body {
+            flex-direction: column;
+            display: block;
+        }
+        .logo {
+            width: 50%;
+
+        }
+        .LogoContainer {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-top: 30px;
+            margin-bottom: 30px;
+        }
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            width: min(700px, 80vw);
+            padding: 2rem;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="LogoContainer">
+        <img class="logo" alt="image/png" src="/res/CDU-Logo.png">
+    </div>
+
+    <div class="container">
+        <h1 id="formTitle">Bitte gib deinen Namen an.</h1>
+
+        <form id="authForm">
+            <input type="text" id="username" placeholder="Name" required>
+            <button type="submit" id="submitBtn">Fortfahren</button>
+        </form>
+        <p id="responseMsg"></p>
+
+        <h5>Nicht-Zuweisbare Namen können nicht ausgewertet werden.</h5>
+    </div>
+
+    <script src="/js/index.js"></script>
+
+</body>
+</html>
