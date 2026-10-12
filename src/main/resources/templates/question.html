@@ -1,22 +1,63 @@
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CDU QUIZ</title>
+    <meta name="theme-color" content="#52aab4">
+    <title>CDU Quiz – Frage</title>
 
     <meta name="_csrf" th:content="${_csrf.token}">
     <meta name="_csrf_header" th:content="${_csrf.headerName}">
 
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="shortcut icon" href="https://ci.cdu.de/sites/all/themes/ubg/cdu/grundsatzprogramm_2023/favicon.ico" type="image/vnd.microsoft.icon">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="shortcut icon"
+          href="https://ci.cdu.de/sites/all/themes/ubg/cdu/grundsatzprogramm_2023/favicon.ico"
+          type="image/vnd.microsoft.icon">
+    <script src="/js/question.js" defer></script>
 </head>
-<body>
-<div class="container">
-    <h1 id="question"> Frage wird geladen... </h1>
-    <p id="detail"></p>
-    <div id="answers"><!-- Answer buttons will be inserted here --> </div>
-</div>
+<body class="question-page">
+<main class="quiz-layout">
+    <header class="quiz-header">
+        <img src="/res/CDU-Logo.png" alt="CDU-Logo" class="quiz-logo">
+        <span class="quiz-label">WISSENSTEST</span>
+    </header>
 
-<script src="/js/question.js"></script>
+    <section class="container quiz-card">
+        <div class="quiz-topline">
+            <span class="eyebrow"></span>
+            <span class="quiz-counter" id="questionCounter">Frage 1 von 15</span>
+        </div>
+
+        <h1 id="question">Frage wird geladen...</h1>
+
+        <blockquote id="detail" class="question-quote"></blockquote>
+
+        <h2 class="answer-heading">Wähle deine Antwort</h2>
+        <div id="answers" class="answer-grid">
+            <!-- Answer buttons are inserted by question.js -->
+        </div>
+
+        <div class="quiz-progress">
+            <div class="progress-label-row">
+                <span></span>
+                <strong id="progressText">0 von 15 beantwortet</strong>
+            </div>
+            <div
+                    id="quizProgress"
+                    class="quiz-progress-track"
+                    role="progressbar"
+                    aria-label="Quiz-Fortschritt"
+                    aria-valuemin="0"
+                    aria-valuemax="15"
+                    aria-valuenow="0"
+            >
+                <div id="quizProgressFill" class="quiz-progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">CDU QUIZ <span>·</span> BLEIB KONZENTRIERT</footer>
+</main>
 </body>
 </html>

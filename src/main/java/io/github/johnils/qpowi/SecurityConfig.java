@@ -36,11 +36,15 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/admin/login")
                         .loginProcessingUrl("/admin/login/process")
-                        .defaultSuccessUrl("/admin/index.html", true)
+                        .defaultSuccessUrl("/admin", true)
                         .permitAll()
                 )
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/")
+                        .logoutUrl("/admin/logout")
+                        .logoutSuccessUrl("/admin/login?logout")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll()
                 )
                 .headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin));
                 //.csrf(AbstractHttpConfigurer::disable);
@@ -61,9 +65,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    UserDetailsService users(PasswordEncoder encoder, @Value("${admin.password}") final String password) {
+    UserDetailsService users(@Value("${admin.password}") final String password) {
         UserDetails admin = User.builder()
-                .username("johnils")
+                .username("gast")
                 .password(password)
                 .roles("ADMIN")
                 .build();

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#52aab4">
+
+    <title>CDU Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <link rel="shortcut icon"
+          href="https://ci.cdu.de/sites/all/themes/ubg/cdu/grundsatzprogramm_2023/favicon.ico"
+          type="image/vnd.microsoft.icon">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <script src="/js/admin.js" defer></script>
+</head>
+<body>
+<main class="admin-dashboard">
+
+    <header class="dashboard-header">
+        <div>
+            <span class="eyebrow">VERWALTUNG</span>
+            <h1>Admin Dashboard<span class="title-dot">.</span></h1>
+            <p class="subtitle">Benutzer und Quiz-Fortschritt im Überblick.</p>
+        </div>
+
+        <div class="header-actions">
+            <button id="participateButton" class="participate-button"
+                    type="button">
+                Teilnehmen
+            </button>
+
+            <button id="logoutButton" class="logout-button"
+                    type="button">
+                Logout
+            </button>
+
+            <button id="refreshButton" class="refresh-button"
+                    type="button" aria-label="Benutzerliste aktualisieren">
+                <span aria-hidden="true">↻</span> Aktualisieren
+            </button>
+        </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Übersicht">
+        <article class="stat-card">
+            <span class="stat-label">Benutzer gesamt</span>
+            <strong class="stat-value" id="totalUsers">–</strong>
+            <span class="stat-caption">Registrierte Benutzer</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">Ø Richtige Antworten</span>
+            <strong class="stat-value" id="averageCorrect">–</strong>
+            <span class="stat-caption">Von maximal 15 Punkten</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">Quiz abgeschlossen</span>
+            <strong class="stat-value" id="completedUsers">–</strong>
+            <span class="stat-caption">Benutzer bei Frage 15</span>
+        </article>
+    </section>
+
+    <section class="users-section">
+        <div class="section-heading">
+            <div>
+                <h2>Benutzer</h2>
+                <p class="section-description">
+                    Fortschritt und Ergebnisse aller Teilnehmer.
+                </p>
+            </div>
+
+            <span class="user-count" id="visibleUsers">0 Benutzer</span>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Benutzer suchen ..."
+                    aria-label="Benutzer nach Namen suchen"
+                    autocomplete="off">
+        </div>
+
+        <div id="statusMessage" class="status-message" role="status"
+             aria-live="polite">
+            Benutzer werden geladen ...
+        </div>
+
+        <div id="userList" class="user-list"></div>
+    </section>
+
+    <footer class="dashboard-footer">
+        <span>ADMINISTRATION</span>
+        <span>CDU · Benutzerübersicht</span>
+    </footer>
+
+</main>
+</body>
+</html>

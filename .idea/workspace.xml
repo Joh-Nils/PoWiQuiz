@@ -4,40 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4c32f3fd-7829-4e33-b9cb-0ae61b8f7ee5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/betterCommentsSettings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/discord.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/settings.gradle.kts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/Main.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/PageController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/Question.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/SecurityConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/UserRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/UserRestController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/questions.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/admin/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/css/style.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/js/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/js/question.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/res/CDU-Logo-White.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/res/CDU-Logo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/res/CDU-Logo.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/admin-login.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/question.html" afterDir="false" />
+    <list default="true" id="4c32f3fd-7829-4e33-b9cb-0ae61b8f7ee5" name="Changes" comment="Initial Files">
+      <change afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/AdminController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/css/admin.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/css/pages.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/js/admin.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/admin.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/finished.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/PageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/PageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/UserRestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/io/github/johnils/qpowi/UserRestController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/questions.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/questions.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/admin/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/js/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/js/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/js/question.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/js/question.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/admin-login.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/admin-login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/question.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/question.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,6 +64,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Joh-Nils&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Joh-Nils/PoWiQuiz&quot;,
+    &quot;accountId&quot;: &quot;d473d6f6-e972-4b15-bb45-f62f35f9988f&quot;
+  }
+}</component>
   <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="C:\Users\Fried\.gradle\wrapper\dists\gradle-8.14-bin\38aieal9i53h9rfe7vjup95b9\gradle-8.14" javaHome="C:\Program Files\Java\jdk-19" gradleVersion="8.14" />
   <component name="JvmLoggingSettingsStorage">
     <option name="loggerId" value="Slf4j" />
@@ -115,6 +114,7 @@
       <recent name="C:\Users\Fried\IdeaProjects\PoWiQuiz\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Fried\IdeaProjects\PoWiQuiz\src\main\resources" />
       <recent name="C:\Users\Fried\IdeaProjects\PoWiQuiz\src\main\resources\static\js" />
       <recent name="C:\Users\Fried\IdeaProjects\PoWiQuiz\src\main\resources\templates" />
       <recent name="C:\Users\Fried\IdeaProjects\PoWiQuiz\src\main\resources\static" />
@@ -148,6 +148,19 @@
       <option name="presentableId" value="Default" />
       <updated>1791206170367</updated>
     </task>
+    <task id="LOCAL-00001" summary="Initial Files">
+      <option name="closed" value="true" />
+      <created>1791443684733</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1791443684733</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial Files" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial Files" />
   </component>
 </project>

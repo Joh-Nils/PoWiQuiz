@@ -2,10 +2,13 @@ package io.github.johnils.qpowi;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
+import java.net.URI;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -18,7 +21,7 @@ public class UserRestController {
     private final UserRepository userRepository;
 
     private Question[] questions;
-    private Map<Integer, Integer> correct = new ConcurrentHashMap<>();
+    private final Map<Integer, Integer> correct = new ConcurrentHashMap<>();
 
     public UserRestController(UserRepository userRepository) {
         this.userRepository = userRepository;
@@ -70,11 +73,13 @@ public class UserRestController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String,String> body, @CookieValue("JSESSIONID") final String jsessionid) {
-        if (sessionToName.containsKey(jsessionid)) return ResponseEntity.status(403).build(); //TODO Send Error Messages
+    public ResponseEntity<?> login(@RequestBody Map<String,String> body, @CookieValue("JSESSIONID") final String jsessionid, Authentication authentication) {
+        boolean isAdmin = authentication != null && authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
+        if (sessionToName.containsKey(jsessionid) && !isAdmin) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Du hast bereits teilgenommen.");
 
         String username = body.get("username");
-        if (userRepository.findById(username).isPresent()) return ResponseEntity.status(500).build();
+        if (userRepository.findById(username).isPresent()) return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Diese Person hat bereits teilgenommen.");
 
         sessionToName.put(jsessionid,username);
 
@@ -124,9 +129,21 @@ public class UserRestController {
         int qid = user.getQID();
 
         if (answer == correct.get(qid)) {
-            user.setQ1(true); //TODO make it so every question works here
+            user.setCorrect(qid,true);
         }
+
+        if (qid == 14) {
+            //Hard end
+            user.finished();
+            userRepository.save(user);
+
+            return ResponseEntity.status(HttpStatus.FOUND).location(URI.create("/finished")).build();
+        }
+
         user.incrementQID();
+
+        userRepository.save(user);
+
 
         return ResponseEntity.ok(questions[++qid]);
     }

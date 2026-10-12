@@ -4,6 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "QUIZUSERS")
 public class User {
@@ -21,11 +24,10 @@ public class User {
 
     private int QID = 0;
 
-    private boolean q1;
-    private boolean q2;
-    private boolean q3;
-    private boolean q4;
-    private boolean q5;
+    private final LocalDateTime startedAt = LocalDateTime.now(); //Zeitkomponente, falls mehrere den ersten Platz haben
+    private Duration speed;
+
+    private final boolean[] correct = new boolean[15];
 
     public String getName() {
         return this.name;
@@ -39,43 +41,25 @@ public class User {
         this.QID++;
     }
 
-    public boolean isQ1() {
-        return q1;
+    public void setCorrect(int index, boolean correct) {
+        this.correct[index] = correct;
+    }
+    public int correct() {
+        int count = 0;
+        for (boolean answer: correct) {
+            if (answer) count++;
+        }
+        return count;
     }
 
-    public void setQ1(boolean q1) {
-        this.q1 = q1;
+
+    public void finished() {
+        assert speed == null : "User already finished";
+        speed = Duration.between(startedAt,LocalDateTime.now());
     }
 
-    public boolean isQ2() {
-        return q2;
-    }
-
-    public void setQ2(boolean q2) {
-        this.q2 = q2;
-    }
-
-    public boolean isQ3() {
-        return q3;
-    }
-
-    public void setQ3(boolean q3) {
-        this.q3 = q3;
-    }
-
-    public boolean isQ4() {
-        return q4;
-    }
-
-    public void setQ4(boolean q4) {
-        this.q4 = q4;
-    }
-
-    public boolean isQ5() {
-        return q5;
-    }
-
-    public void setQ5(boolean q5) {
-        this.q5 = q5;
+    public Duration getSpeed() {
+        assert speed != null: "Speed wasn't captured yet.";
+        return speed;
     }
 }

@@ -17,10 +17,11 @@ form.addEventListener("submit", async (e) => {
     });
 
     if (res.ok) {
+        sessionStorage.setItem("cduQuizAnswered", "0");
         window.location.href = "/question";
     } else {
       responseMsg.style.color = "red";
-      responseMsg.textContent = "Ein interner Fehler ist aufgetreten.";
+      responseMsg.textContent = await res.text();
     }
   } catch (error) {
     responseMsg.style.color = "red";

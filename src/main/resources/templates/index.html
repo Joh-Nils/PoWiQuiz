@@ -1,61 +1,67 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<html lang="de" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>CDU QUIZ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#52aab4">
+    <title>CDU Quiz</title>
 
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="shortcut icon" href="https://ci.cdu.de/sites/all/themes/ubg/cdu/grundsatzprogramm_2023/favicon.ico" type="image/vnd.microsoft.icon">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="shortcut icon"
+          href="https://ci.cdu.de/sites/all/themes/ubg/cdu/grundsatzprogramm_2023/favicon.ico"
+          type="image/vnd.microsoft.icon">
 
     <meta name="_csrf" th:content="${_csrf.token}">
     <meta name="_csrf_header" th:content="${_csrf.headerName}">
-
-    <style>
-        body {
-            flex-direction: column;
-            display: block;
-        }
-        .logo {
-            width: 50%;
-
-        }
-        .LogoContainer {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            padding-top: 30px;
-            margin-bottom: 30px;
-        }
-        .container {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-
-            width: min(700px, 80vw);
-            padding: 2rem;
-        }
-    </style>
-
+    <script src="/js/index.js" defer></script>
 </head>
-<body>
-    <div class="LogoContainer">
-        <img class="logo" alt="image/png" src="/res/CDU-Logo.png">
-    </div>
+<body class="landing-page">
+<main class="landing-layout">
+    <header class="landing-brand">
+        <img class="logo" src="/res/CDU-Logo.png" alt="CDU-Logo">
+        <span class="brand-caption">WISSEN · WERTE · QUIZ</span>
+    </header>
 
-    <div class="container">
+    <section class="container landing-card">
+        <span class="eyebrow">WILLKOMMEN</span>
         <h1 id="formTitle">Bitte gib deinen Namen an.</h1>
+        <p class="landing-intro">
+            Bereit für die Herausforderung? Gib deinen Namen ein und starte das Quiz.
+        </p>
 
         <form id="authForm">
-            <input type="text" id="username" placeholder="Name" required>
-            <button type="submit" id="submitBtn">Fortfahren</button>
+            <label for="username">Dein Name</label>
+            <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Vor- und Nachname"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+            >
+            <button type="submit" id="submitBtn">Quiz starten <span aria-hidden="true">→</span></button>
         </form>
-        <p id="responseMsg"></p>
 
-        <h5>Nicht-Zuweisbare Namen können nicht ausgewertet werden.</h5>
+        <p id="responseMsg" role="status" aria-live="polite"></p>
+
+        <div class="landing-note">
+            <span aria-hidden="true">ⓘ</span>
+            <p>Nicht zuweisbare Namen können nicht ausgewertet werden.</p>
+        </div>
+    </section>
+
+    <div class="credits">
+        <span class="credits-label">ENTWICKELT VON</span>
+        <p>Nils Johann Friederichs</p>
+
+        <span class="credits-label support-label">MIT UNTERSTÜTZUNG VON</span>
+        <p>Helena · Mira · Viktoria · Ava</p>
     </div>
 
-    <script src="/js/index.js"></script>
-
+    <footer class="page-footer">CDU QUIZ <span>·</span> TESTE DEIN WISSEN</footer>
+</main>
 </body>
 </html>
