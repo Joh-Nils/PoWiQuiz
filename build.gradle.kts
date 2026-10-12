@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.johnils.qpowi"
-version = "v0.1.0"
+version = "v1.0.0"
 
 repositories {
     mavenCentral()

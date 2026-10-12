@@ -79,12 +79,18 @@ public class UserRestController {
         if (sessionToName.containsKey(jsessionid) && !isAdmin) return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Du hast bereits teilgenommen.");
 
         String username = body.get("username");
+        if (username == null || username.isBlank() || username.length() > 30) {
+            return ResponseEntity.badRequest()
+                    .body("Bitte gib einen gültigen Namen an.");
+        }
+
         if (userRepository.findById(username).isPresent()) return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Diese Person hat bereits teilgenommen.");
 
-        sessionToName.put(jsessionid,username);
 
         User user = new User(username);
         userRepository.save(user);
+
+        sessionToName.put(jsessionid,username);
 
         return ResponseEntity.ok().build();
     }
