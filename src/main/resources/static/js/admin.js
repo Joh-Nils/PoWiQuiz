@@ -57,7 +57,7 @@ async function loadUsers() {
 function getQuestionId(user) {
     const qid = Number(user.qid);
     return Number.isFinite(qid)
-        ? Math.max(0, Math.min(14, Math.trunc(qid)))
+        ? Math.max(0, Math.min(15, Math.trunc(qid)))
         : 0;
 }
 
@@ -101,7 +101,7 @@ function updateStatistics() {
     );
 
     const completed = users.filter(
-        user => getQuestionId(user) === 14
+        user => getQuestionId(user) === 15
     ).length;
 
     totalUsersElement.textContent = total;
@@ -144,22 +144,21 @@ function createUserCard(user) {
 
     const identityText = createElement("div");
     identityText.append(
-        createElement("h3", "user-name", name),
-        createElement("div", "user-meta", `Benutzer · Frage-ID ${qid}`)
+        createElement("h3", "user-name", name)
     );
 
     identity.append(avatar, identityText);
     main.append(identity);
 
     // Progress: qid 0 means question 1; qid 14 means question 15.
-    const progressPercent = ((qid + 1) / 15) * 100;
+    const progressPercent = (qid / 15) * 100;
 
     const progressHeading = createElement("div", "progress-heading");
     progressHeading.append(
         createElement(
             "span",
             "progress-label",
-            qid === 14
+            qid === 15
                 ? "Quiz abgeschlossen"
                 : `Aktuelle Frage: ${qid + 1} von 15`
         ),
@@ -175,11 +174,11 @@ function createUserCard(user) {
     progressTrack.setAttribute("aria-label", `Fortschritt für ${name}`);
     progressTrack.setAttribute("aria-valuemin", "0");
     progressTrack.setAttribute("aria-valuemax", "15");
-    progressTrack.setAttribute("aria-valuenow", String(qid + 1));
+    progressTrack.setAttribute("aria-valuenow", String(qid));
 
     const progressFill = createElement(
         "div",
-        `progress-fill${qid === 14 ? " complete" : ""}`
+        `progress-fill${qid === 15 ? " complete" : ""}`
     );
     progressFill.style.width = `${progressPercent}%`;
 

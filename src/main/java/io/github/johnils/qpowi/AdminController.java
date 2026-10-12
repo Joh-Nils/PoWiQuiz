@@ -34,7 +34,7 @@ class UserConstruct {
 
         userConstruct.name = user.getName();
         userConstruct.qid = user.getQID();
-        if (userConstruct.qid >= 14) userConstruct.speed = user.getSpeed().toMillis();
+        if (userConstruct.qid >= 15) userConstruct.speed = user.getSpeed().toMillis();
         userConstruct.correct = user.correct();
 
         return userConstruct;

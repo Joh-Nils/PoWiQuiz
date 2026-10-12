@@ -238,25 +238,6 @@ body.question-page .quiz-card {
     max-width: 820px;
 }
 
-.quiz-topline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 22px;
-}
-
-.quiz-counter {
-    flex-shrink: 0;
-    padding: 8px 11px;
-    border: 1px solid #d9ebed;
-    border-radius: 999px;
-    background: #f0f9fa;
-    color: var(--cdu-turquoise-dark);
-    font-size: 12px;
-    font-weight: 800;
-}
-
 .quiz-card h1 {
     margin: 0 0 24px;
     font-size: clamp(25px, 4.5vw, 38px);

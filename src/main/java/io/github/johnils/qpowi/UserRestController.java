@@ -139,8 +139,8 @@ public class UserRestController {
         }
 
         if (qid == 14) {
-            //Hard end
             user.finished();
+            user.incrementQID();
             userRepository.save(user);
 
             return ResponseEntity.status(HttpStatus.FOUND).location(URI.create("/finished")).build();

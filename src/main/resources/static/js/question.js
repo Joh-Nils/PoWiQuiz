@@ -15,12 +15,10 @@ function updateProgress() {
     const progress = document.getElementById("quizProgress");
     const fill = document.getElementById("quizProgressFill");
     const text = document.getElementById("progressText");
-    const counter = document.getElementById("questionCounter");
 
     progress.setAttribute("aria-valuenow", String(answeredCount));
     fill.style.width = `${percent}%`;
     text.textContent = `${answeredCount} von ${TOTAL_QUESTIONS} beantwortet`;
-    counter.textContent = `Frage ${Math.min(answeredCount + 1, TOTAL_QUESTIONS)} von ${TOTAL_QUESTIONS}`;
 }
 
 async function loadQuestion() {
