@@ -65,9 +65,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    UserDetailsService users(@Value("${admin.password}") final String password) {
+    UserDetailsService users(@Value("${admin.username}") final String username, @Value("${admin.password}") final String password) {
         UserDetails admin = User.builder()
-                .username("gast")
+                .username(username)
                 .password(password)
                 .roles("ADMIN")
                 .build();
