@@ -110,7 +110,8 @@ public class UserRestController {
         User user = userOptional.get();
 
         int qid = user.getQID();
-        assert qid < questions.length : "Something went terribly wrong, but that happens";
+        if (qid >= questions.length)
+            return ResponseEntity.status(400).build();
 
         return ResponseEntity.ok(questions[qid]);
     }
